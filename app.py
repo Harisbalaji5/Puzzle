@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, jsonify
+﻿from flask import Flask, render_template, request, jsonify
 import random
 import heapq
 import json
@@ -37,7 +37,7 @@ def find_zero(board):
 def get_neighbors(board):
     neighbors = []
     i, j = find_zero(board)
-    directions = [("up", (i+1, j)), ("down", (i-1, j)), ("left", (i, j+1)), ("right", (i, j-1))]
+    directions = [("up", (i-1, j)), ("down", (i+1, j)), ("left", (i, j-1)), ("right", (i, j+1))]
     for dir_name, (x, y) in directions:
         if 0 <= x < 3 and 0 <= y < 3:
             new_board = [row[:] for row in board]
@@ -64,20 +64,20 @@ def a_star_solver(start_board):
 def move_tile(board, direction):
     i, j = find_zero(board)
     new_board = [row[:] for row in board]
-    
-    if direction == "up" and i < 2:
-        new_board[i][j], new_board[i+1][j] = new_board[i+1][j], new_board[i][j]
-        return new_board, True
-    elif direction == "down" and i > 0:
+
+    if direction == "up" and i > 0:
         new_board[i][j], new_board[i-1][j] = new_board[i-1][j], new_board[i][j]
         return new_board, True
-    elif direction == "left" and j < 2:
-        new_board[i][j], new_board[i][j+1] = new_board[i][j+1], new_board[i][j]
+    elif direction == "down" and i < 2:
+        new_board[i][j], new_board[i+1][j] = new_board[i+1][j], new_board[i][j]
         return new_board, True
-    elif direction == "right" and j > 0:
+    elif direction == "left" and j > 0:
         new_board[i][j], new_board[i][j-1] = new_board[i][j-1], new_board[i][j]
         return new_board, True
-    
+    elif direction == "right" and j < 2:
+        new_board[i][j], new_board[i][j+1] = new_board[i][j+1], new_board[i][j]
+        return new_board, True
+
     return new_board, False
 
 def check_solved(board):
@@ -112,15 +112,15 @@ def shuffle():
 def move():
     data = request.get_json()
     direction = data.get('direction')
-    
+
     new_board, moved = move_tile(game_state['board'], direction)
-    
+
     if moved:
         game_state['board'] = new_board
         game_state['moves'] += 1
-    
+
     solved = check_solved(new_board)
-    
+
     return jsonify({
         'board': game_state['board'],
         'moves': game_state['moves'],
@@ -133,9 +133,9 @@ def click_tile():
     data = request.get_json()
     row = data.get('row')
     col = data.get('col')
-    
+
     zero_i, zero_j = find_zero(game_state['board'])
-    
+
     # Determine direction based on tile clicked
     if zero_i == row and zero_j + 1 == col:
         direction = "right"
@@ -147,15 +147,15 @@ def click_tile():
         direction = "up"
     else:
         return jsonify({'error': 'Invalid move'}), 400
-    
+
     new_board, moved = move_tile(game_state['board'], direction)
-    
+
     if moved:
         game_state['board'] = new_board
         game_state['moves'] += 1
-    
+
     solved = check_solved(new_board)
-    
+
     return jsonify({
         'board': game_state['board'],
         'moves': game_state['moves'],
@@ -167,17 +167,17 @@ def click_tile():
 def solve():
     if game_state['solving']:
         return jsonify({'error': 'Already solving'}), 400
-    
+
     game_state['solving'] = True
     solution = a_star_solver(game_state['board'])
-    
+
     # Apply all moves
     for move_dir in solution:
         game_state['board'], _ = move_tile(game_state['board'], move_dir)
         game_state['moves'] += 1
-    
+
     game_state['solving'] = False
-    
+
     return jsonify({
         'board': game_state['board'],
         'moves': game_state['moves'],

@@ -8,92 +8,86 @@
 </head>
 <body>
     <div class="container">
-        <!-- Header -->
-        <header class="header">
-            <h1>🧩 8-Puzzle Game</h1>
-            <p class="subtitle">Arrange tiles in numerical order to solve the puzzle</p>
-        </header>
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <title>8‑Puzzle — Elegant</title>
+            <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+            <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+        </head>
+        <body>
+            <main class="app">
+                <header class="app-header">
+                    <div class="brand">
+                        <div class="logo">🧩</div>
+                        <div>
+                            <h1>8‑Puzzle</h1>
+                            <p class="tag">A small, elegant sliding puzzle</p>
+                        </div>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-ghost" onclick="startNewGame()">New Game</button>
+                        <button class="btn btn-ghost" onclick="shuffleBoard()">Shuffle</button>
+                    </div>
+                </header>
 
-        <!-- Main Content -->
-        <div class="content">
-            <!-- Left Panel - Game Board -->
-            <div class="game-panel">
-                <div class="game-board" id="gameBoard">
-                    <!-- Tiles will be generated here -->
-                </div>
-                <div class="move-counter">
-                    <span class="label">Moves:</span>
-                    <span class="value" id="moveCount">0</span>
-                </div>
-            </div>
+                <section class="board-area">
+                    <aside class="panel left">
+                        <div class="card board-card">
+                            <div id="gameBoard" class="game-board" aria-label="8 puzzle board"></div>
+                        </div>
+                        <div class="move-counter card">
+                            <div class="label">Moves</div>
+                            <div class="value" id="moveCount">0</div>
+                        </div>
+                    </aside>
 
-            <!-- Right Panel - Controls & Info -->
-            <div class="controls-panel">
-                <!-- Game Status -->
-                <div class="status-box">
-                    <h3>Game Status</h3>
-                    <div class="status" id="gameStatus">
-                        <p>Click "New Game" to start</p>
+                    <aside class="panel right">
+                        <div class="card">
+                            <h3>Controls</h3>
+                            <div class="controls">
+                                <button class="btn btn-primary" id="solveBtn" onclick="solveGame()">AI Solve</button>
+                                <button class="btn btn-danger" id="resetBtn" onclick="resetGame()">Reset</button>
+                            </div>
+                        </div>
+
+                        <div class="card status-box">
+                            <h3>Status</h3>
+                            <div id="gameStatus" class="status">Click "New Game" to start.</div>
+                        </div>
+
+                        <div class="card stats-box">
+                            <h3>Statistics</h3>
+                            <div class="stat"><span>Current</span><strong id="statMoves">0</strong></div>
+                            <div class="stat"><span>Best</span><strong id="bestMoves">-</strong></div>
+                            <div class="stat"><span>Played</span><strong id="gamesPlayed">0</strong></div>
+                        </div>
+
+                        <div class="card instructions-box">
+                            <h3>How to Play</h3>
+                            <ol>
+                                <li>Click a tile next to the empty space to move it.</li>
+                                <li>Arrange tiles 1–8 left→right, top→bottom.</li>
+                                <li>Use AI Solve to watch the solution.</li>
+                            </ol>
+                        </div>
+                    </aside>
+                </section>
+
+                <div id="solvedModal" class="modal">
+                    <div class="modal-content">
+                        <h2>🎉 Puzzle Solved!</h2>
+                        <p id="solvedMessage">Congratulations — you solved it!</p>
+                        <div class="modal-actions">
+                            <button class="btn btn-primary" onclick="closeSolvedModal()">Play Again</button>
+                        </div>
                     </div>
                 </div>
+            </main>
 
-                <!-- Controls -->
-                <div class="button-group">
-                    <h3>Controls</h3>
-                    <button class="btn btn-primary" id="newGameBtn" onclick="startNewGame()">
-                        🎮 New Game
-                    </button>
-                    <button class="btn btn-secondary" id="shuffleBtn" onclick="shuffleBoard()">
-                        🔀 Shuffle
-                    </button>
-                    <button class="btn btn-warning" id="solveBtn" onclick="solveGame()">
-                        🤖 AI Solve
-                    </button>
-                    <button class="btn btn-danger" id="resetBtn" onclick="resetGame()">
-                        ↻ Reset
-                    </button>
-                </div>
-
-                <!-- Instructions -->
-                <div class="instructions-box">
-                    <h3>How to Play</h3>
-                    <ul>
-                        <li>Click on a tile adjacent to the empty space to move it</li>
-                        <li>Arrange numbers 1-8 in order from left to right, top to bottom</li>
-                        <li>Use "AI Solve" to see the computer solve it</li>
-                        <li>Try to solve it in as few moves as possible!</li>
-                    </ul>
-                </div>
-
-                <!-- Statistics -->
-                <div class="stats-box">
-                    <h3>Statistics</h3>
-                    <div class="stat-item">
-                        <span class="stat-label">Current Moves:</span>
-                        <span class="stat-value" id="statMoves">0</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-label">Best Moves:</span>
-                        <span class="stat-value" id="bestMoves">-</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-label">Games Played:</span>
-                        <span class="stat-value" id="gamesPlayed">0</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal for Game Solved -->
-    <div class="modal" id="solvedModal">
-        <div class="modal-content">
-            <h2>🎉 Puzzle Solved!</h2>
-            <p id="solvedMessage">Congratulations! You solved the puzzle!</p>
-            <button class="btn btn-primary" onclick="closeSolvedModal()">Play Again</button>
-        </div>
-    </div>
-
-    <script src="{{ url_for('static', filename='script.js') }}"></script>
-</body>
-</html>
+            <script src="{{ url_for('static', filename='script.js') }}"></script>
+        </body>
+        </html>
+                                    <li>Use AI Solve to watch the solution.</li>
