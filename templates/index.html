@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8-Puzzle Game</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🧩 8-Puzzle Game</h1>
+            <p class="subtitle">Arrange tiles in numerical order to solve the puzzle</p>
+        </header>
+
+        <!-- Main Content -->
+        <div class="content">
+            <!-- Left Panel - Game Board -->
+            <div class="game-panel">
+                <div class="game-board" id="gameBoard">
+                    <!-- Tiles will be generated here -->
+                </div>
+                <div class="move-counter">
+                    <span class="label">Moves:</span>
+                    <span class="value" id="moveCount">0</span>
+                </div>
+            </div>
+
+            <!-- Right Panel - Controls & Info -->
+            <div class="controls-panel">
+                <!-- Game Status -->
+                <div class="status-box">
+                    <h3>Game Status</h3>
+                    <div class="status" id="gameStatus">
+                        <p>Click "New Game" to start</p>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div class="button-group">
+                    <h3>Controls</h3>
+                    <button class="btn btn-primary" id="newGameBtn" onclick="startNewGame()">
+                        🎮 New Game
+                    </button>
+                    <button class="btn btn-secondary" id="shuffleBtn" onclick="shuffleBoard()">
+                        🔀 Shuffle
+                    </button>
+                    <button class="btn btn-warning" id="solveBtn" onclick="solveGame()">
+                        🤖 AI Solve
+                    </button>
+                    <button class="btn btn-danger" id="resetBtn" onclick="resetGame()">
+                        ↻ Reset
+                    </button>
+                </div>
+
+                <!-- Instructions -->
+                <div class="instructions-box">
+                    <h3>How to Play</h3>
+                    <ul>
+                        <li>Click on a tile adjacent to the empty space to move it</li>
+                        <li>Arrange numbers 1-8 in order from left to right, top to bottom</li>
+                        <li>Use "AI Solve" to see the computer solve it</li>
+                        <li>Try to solve it in as few moves as possible!</li>
+                    </ul>
+                </div>
+
+                <!-- Statistics -->
+                <div class="stats-box">
+                    <h3>Statistics</h3>
+                    <div class="stat-item">
+                        <span class="stat-label">Current Moves:</span>
+                        <span class="stat-value" id="statMoves">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Best Moves:</span>
+                        <span class="stat-value" id="bestMoves">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Games Played:</span>
+                        <span class="stat-value" id="gamesPlayed">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Game Solved -->
+    <div class="modal" id="solvedModal">
+        <div class="modal-content">
+            <h2>🎉 Puzzle Solved!</h2>
+            <p id="solvedMessage">Congratulations! You solved the puzzle!</p>
+            <button class="btn btn-primary" onclick="closeSolvedModal()">Play Again</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
